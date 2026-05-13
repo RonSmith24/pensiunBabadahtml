@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Simulasi Pensiunan Babada Corp</title>
+  <meta name="description" content="Simulasi manfaat pensiunan karyausahawan secara otomatis berdasarkan regulasi BPJS Ketenagakerjaan. JP Bulanan, JHT 3 skenario bunga, semua skenario pensiun." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,700;0,900;1,700&family=DM+Sans:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+<header class="site-header" id="siteHeader">
+  <div class="header-inner">
+    <a href="#" class="logo-block">
+      <span class="logo-icon">⚖</span>
+      <div>
+        <div class="logo-title">BABADA<span class="logo-accent">CORP</span></div>
+        <div class="logo-sub">Simulasi Pensiunan Karyausahawan</div>
+      </div>
+    </a>
+    <nav class="header-nav">
+      <a href="#kalkulator" class="nav-link">Simulasi</a>
+      <a href="#daftar" class="nav-link">Daftar Karyausahawan</a>
+      <a href="#panduan" class="nav-link">Panduan</a>
+      <button class="btn-export" onclick="exportCSV()">⬇ Ekspor CSV</button>
+    </nav>
+    <button class="hamburger" id="hamburger" aria-label="Menu" onclick="toggleMenu()">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+  <div class="mobile-nav" id="mobileNav">
+    <a href="#kalkulator" onclick="toggleMenu()">Simulasi</a>
+    <a href="#daftar" onclick="toggleMenu()">Daftar Karyausahawan</a>
+    <a href="#panduan" onclick="toggleMenu()">Panduan</a>
+    <button onclick="exportCSV();toggleMenu()">⬇ Ekspor CSV</button>
+  </div>
+</header>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-bg-grid"></div>
+  <div class="hero-content">
+    <div class="hero-badge">PP No. 45/2015 &amp; PP No. 46/2015</div>
+    <h1 class="hero-title">Simulasi Manfaat<br/><em>Pensiunan Karyausahawan</em><br/>Babada Corp</h1>
+    <p class="hero-desc">Berdasarkan regulasi BPJS Ketenagakerjaan. Hitung JP Bulanan, JHT dengan 3 skenario bunga pengembangan (3%, 6%, 12%), pensiun dipercepat, cacat total, dan manfaat ahli waris — langsung di browser, tanpa kirim data ke server.</p>
+    <div class="hero-cta">
+      <a href="#kalkulator" class="btn-primary">Mulai Simulasi →</a>
+      <a href="#panduan" class="btn-ghost">Lihat Panduan</a>
+    </div>
+  </div>
+  <div class="hero-stats">
+    <div class="stat-card"><div class="stat-num" id="statTotal">0</div><div class="stat-label">Karyausahawan Tercatat</div></div>
+    <div class="stat-card"><div class="stat-num" id="statNormal">0</div><div class="stat-label">Pensiun Normal</div></div>
+    <div class="stat-card"><div class="stat-num" id="statTerlambat">0</div><div class="stat-label">Sudah Lewat Usia</div></div>
+    <div class="stat-card"><div class="stat-num" id="statDipercepat">0</div><div class="stat-label">Bisa Dipercepat</div></div>
+  </div>
+</section>
+
+<!-- KALKULATOR -->
+<section class="section" id="kalkulator">
+  <div class="container">
+    <div class="section-label">Formulir Input</div>
+    <h2 class="section-title">Data Karyausahawan</h2>
+    <p class="section-desc">Isi data karyausahawan di bawah. Semua perhitungan dilakukan otomatis berdasarkan regulasi BPJS TK dengan 3 skenario bunga JHT.</p>
+
+    <div class="form-card">
+      <div class="form-grid">
+        <div class="form-col">
+          <div class="form-group">
+            <label>Nama Lengkap <span class="req">*</span></label>
+            <input type="text" id="fNama" placeholder="Contoh: Budi Santoso" autocomplete="off"/>
+          </div>
+          <div class="form-group">
+            <label>NIK / ID Karyausahawan <span class="req">*</span></label>
+            <input type="text" id="fNIK" placeholder="Contoh: EMP-001" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Lahir <span class="req">*</span></label>
+            <input type="date" id="fLahir" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Masuk Kerja <span class="req">*</span></label>
+            <input type="date" id="fMasuk" />
+          </div>
+          <div class="form-group">
+            <label>Tanggal Berhenti <span class="hint">(kosongkan jika masih aktif)</span></label>
+            <input type="date" id="fBerhenti" />
+          </div>
+        </div>
+        <div class="form-col">
+          <div class="form-group">
+            <label>Gaji Pokok (Rp) <span class="req">*</span></label>
+            <div class="input-prefix-wrap">
+              <span class="input-prefix">Rp</span>
+              <input type="text" id="fGaji" placeholder="8.500.000" inputmode="numeric"/>
+            </div>
+          </div>
+          <div class="form-group">
+            <label>Jabatan / Posisi</label>
+            <input type="text" id="fJabatan" placeholder="Contoh: Manajer Operasional" />
+          </div>
+          <div class="form-group">
+            <label>Divisi / Departemen</label>
+            <input type="text" id="fDivisi" placeholder="Contoh: SDM" />
+          </div>
+          <div class="form-group">
+            <label>No. Peserta BPJS TK</label>
+            <input type="text" id="fBPJS" placeholder="13000012345" />
+          </div>
+          <div class="form-group">
+            <label>Pilihan Pembayaran</label>
+            <select id="fBayar">
+              <option value="Lump Sum">Lump Sum (Sekaligus)</option>
+              <option value="Anuitas">Anuitas (Bulanan)</option>
+            </select>
+          </div>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button class="btn-primary" onclick="tambahKaryausahawan()">+ Tambah &amp; Simulasi</button>
+        <button class="btn-ghost" onclick="resetForm()">✕ Reset Form</button>
+      </div>
+      <div class="form-error" id="formError"></div>
+    </div>
+
+    <!-- Hasil -->
+    <div class="result-panel" id="resultPanel" style="display:none">
+      <div class="result-header">
+        <span class="result-badge" id="resultBadge"></span>
+        <h3 id="resultNama"></h3>
+        <button class="result-close" onclick="document.getElementById('resultPanel').style.display='none'">✕</button>
+      </div>
+      <div class="result-meta" id="resultMeta"></div>
+      <div class="result-grid" id="resultGrid"></div>
+
+      <!-- Perbandingan 3 Skenario Bunga JHT -->
+      <div class="jht-compare-wrap">
+        <div class="jht-compare-title">📊 Perbandingan Saldo JHT — 3 Skenario Bunga Pengembangan</div>
+        <div class="jht-compare-grid" id="jhtCompareGrid"></div>
+        <div class="jht-compare-note">* Iuran JHT 5,7% dari Gaji Pokok (Pemberi Kerja 3,7% + Karyausahawan 2%). Bunga dihitung secara Future Value anuitas bulanan.</div>
+      </div>
+
+      <div class="result-scenarios" id="resultScenarios"></div>
+    </div>
+  </div>
+</section>
+
+<!-- DAFTAR -->
+<section class="section section-alt" id="daftar">
+  <div class="container">
+    <div class="section-label">Data Tersimpan</div>
+    <h2 class="section-title">Daftar Karyausahawan</h2>
+    <p class="section-desc">Semua karyausahawan yang telah diinput. Data tersimpan di browser Anda secara lokal (localStorage).</p>
+
+    <div class="table-toolbar">
+      <input type="text" class="search-input" id="searchInput" placeholder="🔍  Cari nama, NIK, jabatan..." oninput="renderTable()" />
+      <div class="filter-group">
+        <select id="filterStatus" onchange="renderTable()">
+          <option value="">Semua Status</option>
+          <option value="normal">✅ Normal</option>
+          <option value="dipercepat">⚡ Dipercepat</option>
+          <option value="terlambat">⚠️ Terlambat</option>
+          <option value="belum">🔵 Belum Pensiun</option>
+        </select>
+        <button class="btn-danger-sm" onclick="hapusSemua()">🗑 Hapus Semua</button>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table class="data-table">
+        <thead>
+          <tr>
+            <th>No</th>
+            <th>NIK</th>
+            <th>Nama</th>
+            <th>Usia</th>
+            <th>Masa Kerja</th>
+            <th>Status</th>
+            <th>Gaji Pokok</th>
+            <th>JP Bulanan</th>
+            <th>JHT (6%)</th>
+            <th>Total Manfaat</th>
+            <th>Aksi</th>
+          </tr>
+        </thead>
+        <tbody id="tableBody"></tbody>
+      </table>
+    </div>
+    <div id="emptyState" class="empty-state" style="display:none">
+      <div class="empty-icon">👥</div>
+      <div>Belum ada data karyausahawan</div>
+      <small>Isi formulir di atas untuk menambahkan karyausahawan</small>
+    </div>
+  </div>
+</section>
+
+<!-- PANDUAN -->
+<section class="section" id="panduan">
+  <div class="container">
+    <div class="section-label">Referensi Regulasi</div>
+    <h2 class="section-title">Panduan &amp; Rumus</h2>
+    <div class="accordion-list">
+
+      <details class="accordion">
+        <summary>📐 Rumus Masa Kerja &amp; Usia</summary>
+        <div class="accordion-body">
+          <div class="formula-box">
+            <div class="formula-item"><span class="formula-label">Usia Karyausahawan</span><code>= Tanggal Hari Ini − Tanggal Lahir (tahun penuh)</code></div>
+            <div class="formula-item"><span class="formula-label">Masa Kerja</span><code>= Tanggal Hari Ini − Tanggal Masuk Kerja (tahun penuh)</code></div>
+            <div class="formula-item"><span class="formula-label">Sisa ke Pensiun</span><code>= MAX(0, 57 − Usia Saat Ini)</code></div>
+          </div>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>💰 Rumus JP (Jaminan Pensiun) – Manfaat Pasti</summary>
+        <div class="accordion-body">
+          <div class="formula-box">
+            <div class="formula-item"><span class="formula-label">Gaji Dasar JP</span><code>= MIN(Gaji Pokok, Rp 9.559.600)</code><small>Batas atas gaji dasar JP BPJS 2024</small></div>
+            <div class="formula-item"><span class="formula-label">JP Bulanan (Normal)</span><code>= MAX(1% × Masa Kerja × Gaji Dasar JP, Rp 300.000)</code></div>
+            <div class="formula-item"><span class="formula-label">JP Dipercepat</span><code>= JP Normal × (1 − 4% × Tahun Lebih Awal dari 57)</code></div>
+            <div class="formula-item"><span class="formula-label">JP Lump Sum</span><code>= JP Bulanan × 12 × 15 (faktor anuitas)</code></div>
+          </div>
+          <div class="info-box">📌 <strong>Regulasi:</strong> PP No. 46 Tahun 2015 tentang Penyelenggaraan Program Jaminan Pensiun</div>
+        </div>
+      </details>
+
+      <details class="accordion" open>
+        <summary>🏦 Rumus JHT – 3 Skenario Bunga Pengembangan</summary>
+        <div class="accordion-body">
+          <div class="formula-box">
+            <div class="formula-item"><span class="formula-label">Iuran JHT/Bulan</span><code>= 5,7% × Gaji Pokok (Pemberi Kerja 3,7% + Karyausahawan 2%)</code></div>
+            <div class="formula-item">
+              <span class="formula-label">Estimasi Saldo JHT (Future Value Anuitas)</span>
+              <code>= Iuran × [((1 + r/12)^(MK×12) − 1) / (r/12)]</code>
+              <small>r = tingkat bunga pengembangan per tahun</small>
+            </div>
+          </div>
+          <table class="mini-table" style="margin-top:1rem">
+            <thead><tr><th>Skenario</th><th>Tingkat Bunga (r)</th><th>Keterangan</th></tr></thead>
+            <tbody>
+              <tr style="background:#fff8e1"><td>🟡 Konservatif</td><td><strong>3% / tahun</strong></td><td>Asumsi pertumbuhan rendah / kondisi ekonomi lesu</td></tr>
+              <tr style="background:#e8f5e9"><td>🟢 Moderat</td><td><strong>6% / tahun</strong></td><td>Asumsi pengembangan normal BPJS TK (default)</td></tr>
+              <tr style="background:#e3f2fd"><td>🔵 Optimis</td><td><strong>12% / tahun</strong></td><td>Asumsi pertumbuhan tinggi / kondisi ekonomi baik</td></tr>
+            </tbody>
+          </table>
+          <div class="info-box" style="margin-top:1rem">📌 <strong>Regulasi:</strong> PP No. 46 Tahun 2015 Pasal 9 – iuran JHT. Tingkat bunga pengembangan mengikuti kebijakan BPJS TK.</div>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>🏥 Skenario Pensiun Lengkap</summary>
+        <div class="accordion-body">
+          <table class="mini-table">
+            <thead><tr><th>Skenario</th><th>Syarat</th><th>Manfaat</th></tr></thead>
+            <tbody>
+              <tr><td>✅ Normal</td><td>Usia = 57 tahun</td><td>JP Bulanan penuh</td></tr>
+              <tr><td>⚡ Dipercepat</td><td>Usia 46–56 th &amp; masa kerja ≥ 10 th</td><td>Reduksi 4%/tahun lebih awal</td></tr>
+              <tr><td>⚠️ Terlambat</td><td>Usia &gt; 57 th</td><td>Manfaat penuh (sudah berhak)</td></tr>
+              <tr><td>🦽 Cacat Total</td><td>Masa kerja ≥ 1 tahun</td><td>MAX(JP formula, 25 bulan upah)</td></tr>
+              <tr><td>🕊️ Meninggal</td><td>Masa kerja ≥ 1 tahun</td><td>50% dari JP Bulanan untuk ahli waris</td></tr>
+              <tr><td>🔵 Belum</td><td>Usia &lt; 46 th / MK &lt; 10 th</td><td>Belum memenuhi syarat pensiun</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+      <details class="accordion">
+        <summary>⚙️ Parameter &amp; Asumsi Default</summary>
+        <div class="accordion-body">
+          <table class="mini-table">
+            <thead><tr><th>Parameter</th><th>Nilai</th><th>Sumber</th></tr></thead>
+            <tbody>
+              <tr><td>Usia Pensiun Normal</td><td>57 tahun</td><td>Kebijakan Perusahaan</td></tr>
+              <tr><td>Usia Min. Dipercepat</td><td>46 tahun</td><td>PP 46/2015</td></tr>
+              <tr><td>MK Min. Dipercepat</td><td>10 tahun</td><td>PP 46/2015</td></tr>
+              <tr><td>Faktor JP</td><td>1% per tahun masa kerja</td><td>PP 46/2015</td></tr>
+              <tr><td>JP Minimum</td><td>Rp 300.000/bulan</td><td>BPJS TK 2024</td></tr>
+              <tr><td>Batas Gaji JP</td><td>Rp 9.559.600</td><td>BPJS TK 2024</td></tr>
+              <tr><td>Faktor Anuitas</td><td>15 tahun</td><td>Standar aktuaria</td></tr>
+              <tr><td>Iuran JHT Pemberi Kerja</td><td>3,7%</td><td>PP 46/2015 Ps.9</td></tr>
+              <tr><td>Iuran JHT Karyausahawan</td><td>2,0%</td><td>PP 46/2015 Ps.9</td></tr>
+              <tr><td>Skenario Bunga JHT</td><td>3% / 6% / 12%</td><td>Simulasi Babada Corp</td></tr>
+              <tr><td>Reduksi Dipercepat</td><td>4%/tahun</td><td>Standar aktuaria</td></tr>
+              <tr><td>Manfaat Ahli Waris</td><td>50% dari JP</td><td>PP 46/2015</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </details>
+
+    </div>
+  </div>
+</section>
+
+<footer class="site-footer">
+  <div class="container">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-logo">BABADA<span>CORP</span></div>
+        <p class="footer-desc">Sistem simulasi pensiunan karyausahawan berbasis regulasi BPJS Ketenagakerjaan Indonesia. Data tersimpan lokal di browser, tidak dikirim ke server manapun.</p>
+        <div class="footer-dev">Developed by <strong>Ronald Smith</strong></div>
+      </div>
+      <div>
+        <div class="footer-heading">Regulasi Acuan</div>
+        <ul class="footer-links">
+          <li>PP No. 45 Tahun 2015 (JHT)</li>
+          <li>PP No. 46 Tahun 2015 (JP)</li>
+          <li>UU No. 40 Tahun 2004 (SJSN)</li>
+          <li>UU No. 24 Tahun 2011 (BPJS)</li>
+        </ul>
+      </div>
+      <div>
+        <div class="footer-heading">Catatan Penting</div>
+        <p class="footer-note">Hasil simulasi bersifat estimasi. Nilai aktual saldo JHT dan manfaat JP dapat diperoleh langsung dari BPJS Ketenagakerjaan atau melalui aplikasi JMO.</p>
+      </div>
+    </div>
+    <div class="footer-bottom">
+      <span>© 2025 Babada Corp — Simulasi Pensiunan Karyausahawan</span>
+      <span>Developed by <strong style="color:var(--gold)">Ronald Smith</strong> · Data lokal · Privasi terjaga</span>
+    </div>
+  </div>
+</footer>
+
+<div class="modal-overlay" id="modalOverlay" onclick="closeModal()">
+  <div class="modal" onclick="event.stopPropagation()">
+    <button class="modal-close" onclick="closeModal()">✕</button>
+    <div id="modalContent"></div>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+
+<script src="app.js"></script>
+</body>
+</html>
